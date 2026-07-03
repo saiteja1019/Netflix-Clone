@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Balanced Diet Planner - Home</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0fff0;
+    }
+
+    header {
+      background-color: #4caf50;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #388e3c;
+    }
+
+    nav a {
+      color: white;
+      padding: 1rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    nav a:hover {
+      background-color: #2e7d32;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    form {
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      margin: auto;
+      text-align: center;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #388e3c;
+    }
+
+    .result {
+      padding: 1rem;
+      background-color: #f9f9f9;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      margin-top: 2rem;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Balanced Diet Planner</h1>
+    <p>Get personalized diet plans based on your profile</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="vegetables.html">Vegetables</a>
+    <a href="fruits.html">Fruits</a>
+    <a href="nuts.html">Nuts</a>
+    <a href="proteins.html">Proteins & Grains</a>
+    <a href="suggestion.html">Get Suggestion</a>
+  </nav>
+
+  <main>
+    <h2>Personalized Diet Plan</h2>
+    
+    <!-- Form for user input -->
+    <form id="dietForm">
+      <label for="age">Age:</label>
+      <input type="number" id="age" required>
+
+      <label for="weight">Weight (kg):</label>
+      <input type="number" id="weight" required>
+
+      <label for="foodType">Food Preference:</label>
+      <select id="foodType" required>
+        <option value="veg">Vegetarian</option>
+        <option value="nonveg">Non-Vegetarian</option>
+      </select>
+
+      <label for="goal">Goal:</label>
+      <select id="goal" required>
+        <option value="gain">Gain Weight</option>
+        <option value="lose">Lose Weight</option>
+      </select>
+
+      <button type="submit">Get Diet Plan</button>
+    </form>
+
+    <!-- Area to display results -->
+    <div id="result" class="result" style="display:none;">
+      <h3>Your Personalized Diet Plan</h3>
+      <p id="dietRecommendation"></p>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("dietForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // Prevent form submission
+
+      // Get input values
+      const age = document.getElementById("age").value;
+      const weight = document.getElementById("weight").value;
+      const foodType = document.getElementById("foodType").value;
+      const goal = document.getElementById("goal").value;
+
+      // Basic validation
+      if (!age || !weight || !foodType || !goal) {
+        alert("Please fill all fields.");
+        return;
+      }
+
+      // Determine diet recommendation based on inputs
+      let recommendation = '';
+
+      if (goal === "gain") {
+        recommendation = `To gain weight, you should focus on a high-calorie diet with a balanced intake of carbs, proteins, and fats. Since you're ${foodType === 'veg' ? 'vegetarian' : 'non-vegetarian'}, include more caloric foods like nuts, avocados, and lean meats or plant-based proteins. Eating 5–6 meals a day with healthy snacks is recommended. For example:`;
+        recommendation += `\n- Breakfast: Oats with nuts and fruits\n- Lunch: Rice with beans or chicken\n- Dinner: Whole grain bread with vegetables or grilled fish\n- Snack: A smoothie with protein powder, bananas, and peanut butter`;
+      } else if (goal === "lose") {
+        recommendation = `To lose weight, focus on a calorie deficit diet with nutrient-dense foods. For ${foodType === 'veg' ? 'vegetarians' : 'non-vegetarians'}, include lots of leafy greens, lean proteins, and whole grains while minimizing processed foods. Aim for 3–4 meals a day with portion control. For example:`;
+        recommendation += `\n- Breakfast: Scrambled eggs with spinach or tofu stir-fry\n- Lunch: Salad with quinoa and chickpeas or chicken breast\n- Dinner: Grilled fish or tofu with steamed vegetables\n- Snack: Apple with almond butter or a small handful of almonds`;
+      }
+
+      // Display result
+      document.getElementById("dietRecommendation").textContent = recommendation;
+      document.getElementById("result").style.display = "block";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Page with Two Video Backgrounds</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Video background container */
+    .video-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -2;
+    }
+
+    .video-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      animation: fadeVideos 30s infinite;
+    }
+
+    .video-background:nth-child(1) {
+      animation-delay: 0s;
+    }
+
+    .video-background:nth-child(2) {
+      animation-delay: 15s;
+    }
+
+    @keyframes fadeVideos {
+      0% { opacity: 1; }
+      45% { opacity: 1; }
+      50% { opacity: 0; }
+      95% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .login-container {
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      width: 300px;
+      z-index: 1;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    input[type="submit"] {
+      width: 95%;
+      padding: 10px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    .bottom-options {
+      margin-top: 20px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .bottom-options p {
+      color: white;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .bottom-options a {
+      color: yellow;
+      text-decoration: none;
+    }
+
+    .google-btn, .facebook-btn {
+      width: 250px;
+      padding: 10px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 4px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .google-btn {
+      background-color: #db4437;
+    }
+
+    .facebook-btn {
+      background-color: #3b5998;
+    }
+
+    marquee {
+      color: green;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Video background container -->
+  <div class="video-wrapper">
+    <video class="video-background" autoplay muted loop>
+      <source src="jack.mp4" type="video/mp4" />
+    </video>
+
+    <video class="video-background" autoplay muted loop>
+      <source src="pop1.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <!-- Login container -->
+  <div class="login-container">
+    <h2>Login Page</h2>
+    <marquee behavior="scroll" direction="left">
+      Balanced Diet: Fruits & Vegetables for a Healthy Life!
+    </marquee>
+    <form action="#" method="post">
+      <input type="text" name="username" placeholder="Username" required /><br />
+      <input type="password" name="password" placeholder="Password" required /><br />
+      <input type="submit" value="Login" />
+    </form>
+  </div>
+
+  <!-- Bottom centered buttons -->
+  <div class="bottom-options">
+    <p>Don't have an account? <a href="#">Sign Up</a></p>
+    <button class="google-btn">Login with Google</button><br />
+    <button class="facebook-btn">Login with Facebook</button>
+  </div>
+</body>
+</html>

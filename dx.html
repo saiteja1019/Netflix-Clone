@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country and Capital</title>
+    
+</head>
+<body>
+
+    <form id="registrationForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"><br><br>
+    
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password"><br><br>
+    
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email"><br><br>
+    
+        <label for="address">Address:</label><br>
+        <textarea id="address" name="address"></textarea><br><br>
+    
+        <input type="submit" value="Submit">
+    </form>
+    
+    <script>
+        document.getElementById('registrationForm').onsubmit = function(event) {
+            // Name Validation
+            const name = document.getElementById('name').value;
+            const nameRegex = /^[A-Za-z]{6,}$/;
+            if (!nameRegex.test(name)) {
+                alert('Name must be at least 6 characters long and contain only alphabets.');
+                event.preventDefault();
+                return false;
+            }
+    
+            // Password Validation
+            const password = document.getElementById('password').value;
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long.');
+                event.preventDefault();
+                return false;
+            }
+            // E-mail Validation
+            const email = document.getElementById('email').value;
+            const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address.');
+                event.preventDefault();
+                return false;
+            }
+            // Address Validation (Optional: Check if address is empty or too short)
+            const address = document.getElementById('address').value;
+            if (address.trim().length < 10) {
+                alert('Please enter a valid address (at least 10 characters).');
+                event.preventDefault();
+                return false;
+            }
+    
+            // If all validations pass
+            alert('Form Submitted Successfully!');
+            return true;
+        }
+    </script>
+</body>
+</html>
